@@ -83,7 +83,7 @@ jobs:
           DB_CONNECTION: ${{ secrets.DB_CONNECTION }}
           READ_MODEL_S3_BUCKET: ${{ secrets.READ_MODEL_S3_BUCKET || vars.READ_MODEL_S3_BUCKET }}
           READ_MODEL_S3_PREFIX: ${{ secrets.READ_MODEL_S3_PREFIX || vars.READ_MODEL_S3_PREFIX }}
-          READ_MODEL_EXPORT_GROUPS: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.team_scope == 'all' && 'games,players,teams,seasons,indexes' || 'playing' }}
+          READ_MODEL_EXPORT_GROUPS: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.team_scope == 'all' && 'games,players,teams,seasons,indexes,drafts' || 'playing' }}
           SCHEDULE_LOOKBACK_DAYS: '2'
           SCHEDULE_LOOKAHEAD_DAYS: '0'
           READ_MODEL_UPLOAD_WORKERS: ${{ vars.READ_MODEL_UPLOAD_WORKERS || '16' }}

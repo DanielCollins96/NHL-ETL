@@ -13,7 +13,8 @@ Environment:
   READ_MODEL_MAX_OBJECTS                 Optional limit for testing.
   READ_MODEL_EXPORT_GROUPS               Optional comma-separated groups: playing, games, players, teams, seasons, drafts, contracts, indexes.
                                          playing publishes the schedule-window games, those teams'
-                                         rostered players, the current season, and related indexes.
+                                         rostered players, the current season, related indexes, and
+                                         draft career totals (they are summed from season stats).
   READ_MODEL_INCLUDE_PREFIXES            Optional comma-separated S3 key prefixes.
   SCHEDULE_LOOKBACK_DAYS                 Used by the playing group. Defaults to 2.
   SCHEDULE_LOOKAHEAD_DAYS                Used by the playing group. Defaults to 1.
@@ -178,6 +179,9 @@ def playing_window_prefixes(engine):
     prefixes = [f"games/dates/{window_date}.json" for window_date in dates]
     prefixes.extend(PLAYING_INDEX_KEYS)
     prefixes.append(f"seasons/{nhl_season_id_for_date(nhl_calendar_date(end_date))}.json")
+    # Draft pages show career totals joined from skater/goalie rows. Those rows
+    # change with every stats run, but the draft files are a separate export.
+    prefixes.extend(EXPORT_GROUP_PREFIXES["drafts"])
 
     with engine.connect() as conn:
         current_season = conn.execute(

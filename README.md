@@ -42,9 +42,9 @@ The ETL will run sequentially against all configured databases. The primary data
 
 The GitHub Actions workflow runs `publish_read_models_to_s3.py` after a successful database sync, while the runner IP is still allowed through RDS. It publishes from the primary database (`DB_CONNECTION`) only.
 
-The daily job uses `READ_MODEL_EXPORT_GROUPS=playing`: only the schedule-window games (yesterday, today, and tomorrow by default), those teams, their rostered players, the current season page, and the related indexes. Historical players/games/seasons stay untouched. The weekly full scrape still publishes `games,players,teams,seasons,indexes`. Drafts and contracts stay off both jobs.
+The daily job uses `READ_MODEL_EXPORT_GROUPS=playing`: the schedule-window games (yesterday, today, and tomorrow by default), those teams, their rostered players, the current season page, the related indexes, and the draft files. Draft career totals are summed from skater and goalie rows, so those files have to publish with the stats or the draft pages stay on last season. Historical players, games, and seasons stay untouched. The weekly full scrape publishes `games,players,teams,seasons,indexes,drafts`. Contracts stay off both jobs.
 
-A manual daily run with team scope `all` also publishes the full catalog.
+A manual daily run with team scope `all` publishes the full catalog, including drafts.
 
 Required GitHub Actions config:
 
